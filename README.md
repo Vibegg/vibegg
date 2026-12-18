@@ -2,7 +2,7 @@
 
 Vibegg is a small TypeScript framework for making Phaser games with an agent. Start with a playable platformer, change one rule, then repeat a sequence of player inputs against the built game. [Train Seven Courier](./train-seven/README.md) shows the same packages in a complete one-handed game.
 
-[Play both games](https://vibegg.github.io/vibegg/#games) · [Quickstart](#make-a-game) · [Scenario format](#replay-a-browser-scenario) · [MIT license](./LICENSE)
+[Play both games](https://vibegg.github.io/#games) · [Quickstart](#make-a-game) · [Scenario format](#replay-a-browser-scenario) · [MIT license](./LICENSE)
 
 ## Make a game
 

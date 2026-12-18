@@ -1,5 +1,9 @@
 name: Publish Vibegg
 
+# The landing page is served at https://vibegg.github.io/ by Vibegg/vibegg.github.io.
+# This workflow still builds the site as a check, then publishes only a redirect
+# so old /vibegg/ links land on the same path at the root.
+
 on:
   push:
     branches: [main]
@@ -23,6 +27,19 @@ jobs:
         with:
           node-version: 24
       - run: npm run site
+      - name: Replace the project site with a redirect
+        run: |
+          rm -rf dist && mkdir dist
+          cat > dist/index.html <<'EOF'
+          <!doctype html>
+          <meta charset="utf-8">
+          <title>Vibegg moved</title>
+          <link rel="canonical" href="https://vibegg.github.io/">
+          <meta http-equiv="refresh" content="0; url=https://vibegg.github.io/">
+          <script>location.replace('https://vibegg.github.io' + location.pathname.replace(/^\/vibegg(?=\/|$)/, '') + location.search + location.hash)</script>
+          <p>Vibegg moved to <a href="https://vibegg.github.io/">vibegg.github.io</a>.</p>
+          EOF
+          cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist

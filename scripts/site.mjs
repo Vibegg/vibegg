@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process'
-import { cpSync, mkdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 
 mkdirSync('dist', { recursive: true })
 for (const [game, output] of [
@@ -15,3 +16,13 @@ for (const [game, output] of [
   ])
 }
 cpSync('site', 'dist', { recursive: true })
+
+// Pages caches for 10 minutes; a content hash stops new HTML loading stale CSS or JS.
+let html = readFileSync('dist/index.html', 'utf8')
+for (const file of ['style.css', 'copy.js']) {
+  const hash = createHash('sha256').update(readFileSync('dist/' + file)).digest('hex').slice(0, 10)
+  const next = html.replaceAll(`"${file}"`, `"${file}?v=${hash}"`)
+  if (next === html) throw new Error(`index.html does not reference ${file}`)
+  html = next
+}
+writeFileSync('dist/index.html', html)
