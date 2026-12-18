@@ -5,10 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#19204b">
   <title>Vibegg — Make Phaser games with your coding agent</title>
-  <meta name="description" content="A TypeScript framework for building Phaser games with coding agents. Tune a jump, start a project and replay scripted inputs in a browser.">
+  <meta name="description" content="A TypeScript starter for Phaser games built with coding agents. After a change, your agent can press real keys in a browser and check that the game still works.">
   <link rel="icon" href="egg.png">
   <link rel="stylesheet" href="style.css">
-  <script src="jump.js" defer></script>
   <script src="copy.js" defer></script>
 </head>
 <body id="top">
@@ -22,31 +21,37 @@
     </nav>
   </header>
   <main>
-    <section class="lab" aria-labelledby="experiment">
-      <div class="stage">
-        <h1 id="experiment">Can you save this jump?</h1>
-        <p>Build Phaser games with your coding agent. Change one rule in TypeScript and try the same jump again.</p>
-        <div class="landscape" aria-hidden="true">
-          <img src="hills.png" alt="" width="560" height="256">
-          <img class="player" src="egg.png" alt="" width="67" height="63">
-        </div>
+    <section class="stage" aria-labelledby="hero-title">
+      <h1 id="hero-title">Let your coding agent playtest the game</h1>
+      <p>Vibegg is a TypeScript starter for Phaser games. After a change, your agent can press real keys in a browser and check that the game still works. You stop replaying every level by hand.</p>
+      <div class="cta">
+        <a class="primary" href="#start">Make a game</a>
+        <a href="https://github.com/Vibegg/vibegg">View source ↗</a>
       </div>
-      <div class="wrap">
-        <div class="controls">
+      <div class="landscape" aria-hidden="true">
+        <img src="hills.png" alt="" width="560" height="256">
+        <img class="player" src="egg.png" alt="" width="67" height="63">
+      </div>
+    </section>
+
+    <section class="why wrap" aria-labelledby="why-title">
+      <h2 id="why-title">Why Vibegg</h2>
+      <div>
+        <div class="contrast">
           <div>
-            <h2>Set the jump window</h2>
-            <p>You pressed Space 130 ms after leaving the ledge.</p>
+            <h3>Without it</h3>
+            <p>Your agent says the jump is fixed. You open the game and play the level to find out.</p>
           </div>
-          <div class="switch" role="group" aria-label="Jump grace period and replay">
-            <button data-time="100" aria-pressed="true" aria-label="100 milliseconds">100 ms</button>
-            <button data-time="150" aria-pressed="false" aria-label="150 milliseconds">150 ms</button>
-            <button id="replay"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2h2v2h1V3h2V2h5v1h2v2h1v7h-1v2h-2v1H6v-2h6v-1h1V6h-1V5h-1V4H7v1H6v1h2v2H2z"/></svg>Replay</button>
+          <div>
+            <h3>With Vibegg</h3>
+            <p>Your agent runs a scripted playtest in Chromium, reads the result and replays the same inputs after its next edit.</p>
           </div>
         </div>
-        <div class="feedback">
-          <p class="result" role="status">Try both settings with the same input.</p>
-          <a href="https://github.com/Vibegg/vibegg/blob/main/packages/platformer/src/index.ts">See stepJump() ↗</a>
-        </div>
+        <ul class="tools">
+          <li><code>create</code><p>A playable Phaser game with tests and an <code>AGENTS.md</code> your agent reads first.</p></li>
+          <li><code>check</code><p>Typecheck, unit tests and build in one command.</p></li>
+          <li><code>scenario</code><p>Scripted key presses in a real browser. A passing run is saved so <code>replay</code> can repeat it after the next change.</p></li>
+        </ul>
       </div>
     </section>
 

@@ -19,8 +19,6 @@
   --line: #383959;
   --gold: #ffce81;
   --radius: 8px;
-  --switch-width: clamp(320px, 38vw, 408px);
-  --gap: 12px;
 }
 * { box-sizing: border-box }
 body {
@@ -49,8 +47,8 @@ a, button, summary {
 a:hover, summary:hover { color: var(--gold); text-decoration: underline; text-underline-offset: .25em }
 :focus-visible { outline: 3px solid #99f5ed; outline-offset: 4px }
 [hidden], nav .short { display: none }
-header, nav, footer, article, .sample div, .controls, .feedback { display: flex; align-items: center }
-header, footer, .sample div, .controls, .feedback { justify-content: space-between; gap: 20px }
+header, nav, footer, article, .sample div, .cta { display: flex; align-items: center }
+header, footer, .sample div { justify-content: space-between; gap: 20px }
 header, footer { padding-block: 16px }
 nav { gap: clamp(16px, 3vw, 36px) }
 .brand { font: 400 clamp(2.1rem, 3.8vw, 3rem)/1 Jersey, monospace; gap: 8px; margin-right: auto }
@@ -58,7 +56,6 @@ nav { gap: clamp(16px, 3vw, 36px) }
 .brand:hover { text-decoration: none }
 
 /* Keep the player and platforms in the same coordinate system as the pixel art. */
-.lab { background: var(--night) }
 .stage {
   isolation: isolate;
   position: relative;
@@ -79,6 +76,18 @@ h1 {
   text-shadow: 0 1px 3px #241949;
   text-wrap: balance;
 }
+.cta { justify-content: center; flex-wrap: wrap; gap: 12px 28px; margin-top: clamp(20px, 2.4vw, 32px) }
+.cta a { text-shadow: 0 1px 3px #241949 }
+.cta .primary {
+  padding: 0 24px;
+  min-height: 52px;
+  background: var(--gold);
+  color: var(--night);
+  border-radius: var(--radius);
+  box-shadow: inset 0 -3px #d59356, 0 4px 0 #241949;
+  text-shadow: none;
+}
+.cta .primary:hover { text-decoration: none; filter: brightness(1.08) }
 .landscape { position: absolute; z-index: -1; width: 100%; left: 0; bottom: -5vw }
 .landscape::after {
   content: '';
@@ -93,14 +102,6 @@ h1 {
   top: 74.22%;
   transform: translate(-50%, -100%);
   filter: drop-shadow(0 3px 0 #301e454d);
-}
-.controls { padding-block: 20px 24px }
-.controls h2 { font-size: clamp(2rem, 3.4vw, 2.75rem); margin-bottom: 6px }
-.switch {
-  flex: 0 0 var(--switch-width);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gap);
 }
 button {
   justify-content: center;
@@ -118,26 +119,26 @@ button {
   line-height: 1;
   white-space: nowrap;
 }
-button[aria-pressed=true] {
-  background: var(--gold);
-  border-color: var(--gold);
-  box-shadow: inset 0 -3px #d59356;
-  color: var(--night);
-}
 @media (hover: hover) {
   button:hover { filter: brightness(1.13); border-color: var(--cream) }
 }
 button:active { box-shadow: inset 0 2px #15173655 }
-.feedback { min-height: 70px; padding-block: 12px; border-top: 1px solid var(--line); font-size: .95rem }
-.result { color: var(--gold) }
-.feedback a, .step a, article a:not(.play) { text-decoration: underline; text-underline-offset: .25em }
-.guide, .games {
+.step a, article a:not(.play) { text-decoration: underline; text-underline-offset: .25em }
+.why, .guide, .games {
   display: grid;
   grid-template-columns: 30% minmax(0, 1fr);
   gap: 4%;
   padding-block: clamp(36px, 5vw, 64px);
   border-bottom: 1px solid var(--line);
 }
+.contrast { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
+.contrast > div { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--night) }
+.contrast > div + div { border-color: var(--gold) }
+.contrast > div + div h3 { color: var(--gold) }
+.tools { list-style: none; margin: 24px 0 0; padding: 0 }
+.tools li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line) }
+.tools > li > code { font: 700 1rem/1.5 ui-monospace, monospace; color: var(--gold) }
+.tools p code { font: .95em ui-monospace, monospace; color: var(--cream) }
 .guide { counter-reset: step }
 details { counter-increment: step; border-bottom: 1px solid var(--line) }
 details:last-child { border-bottom: none }
@@ -149,7 +150,7 @@ details[open] summary::after { content: '−' }
 .step { padding: 8px 0 24px }
 .sample { background: var(--night); border: 1px solid var(--line); border-radius: var(--radius); margin-top: 18px }
 .sample div { padding: 10px 12px 10px 20px; border-bottom: 1px solid var(--line); font-weight: 700 }
-.sample button { width: calc((var(--switch-width) - 2 * var(--gap)) / 3) }
+.sample button { width: 108px }
 .sample b { color: var(--gold) }
 pre { padding: 20px; font: .95rem/1.75 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere }
 article { gap: 18px; font-size: .95rem; color: var(--muted) }
@@ -159,16 +160,13 @@ article + article { border-top: 1px solid var(--line); margin-top: 16px; padding
 .play::after { content: '▶'; font-size: .75em; color: var(--gold) }
 .status { position: absolute; width: 1px; height: 1px; overflow: hidden }
 @media (max-width: 960px) {
-  .guide, .games { grid-template-columns: 26% minmax(0, 1fr) }
+  .why, .guide, .games { grid-template-columns: 26% minmax(0, 1fr) }
   article { gap: 12px }
   .play { gap: 10px; font-size: 1.05rem }
 }
 @media (max-width: 800px) {
-  .guide, .games { grid-template-columns: minmax(0, 1fr); gap: 16px }
-  .controls { flex-direction: column; align-items: stretch; gap: 18px }
-  :root { --switch-width: 90vw }
-  .switch { flex: auto }
-  .guide h2, .games h2 { font-size: 3rem }
+  .why, .guide, .games { grid-template-columns: minmax(0, 1fr); gap: 16px }
+  .why h2, .guide h2, .games h2 { font-size: 3rem }
 }
 @media (max-width: 640px) {
   header, footer { font-size: .9rem; gap: 12px; padding-block: 10px }
@@ -178,11 +176,9 @@ article + article { border-top: 1px solid var(--line); margin-top: 16px; padding
   h1 { font-size: 10.6vw }
   .stage p { font-size: clamp(.95rem, 4vw, 1.125rem); max-width: 28em }
   .landscape { width: 171%; left: -35.5%; bottom: -8vw }
-  .controls { padding-block: 18px 22px }
-  .controls p, .feedback, article { font-size: .9rem }
-  :root { --gap: 8px }
-  button { font-size: .95rem; gap: 5px; padding-inline: 4px }
-  .feedback { flex-wrap: wrap; gap: 0 12px; padding-block: 16px 8px }
+  article { font-size: .9rem }
+  .contrast { grid-template-columns: minmax(0, 1fr) }
+  .tools li { grid-template-columns: minmax(0, 1fr); gap: 4px }
   pre { font-size: .84rem; padding: 14px }
   article { flex-wrap: wrap; gap: 4px 20px }
   .play { width: 100%; font-size: 1.1rem }
@@ -199,7 +195,6 @@ article + article { border-top: 1px solid var(--line); margin-top: 16px; padding
   header, footer { gap: 8px; font-size: .84rem }
   nav { gap: 10px }
   .brand { font-size: 1.75rem }
-  button { font-size: .875rem }
   .play img { width: 72px }
 }
 @media (max-width: 345px) {
