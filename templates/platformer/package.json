@@ -1,0 +1,28 @@
+{
+  "name": "vibegg-template-platformer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build",
+    "scenario": "vibegg scenario",
+    "replay": "vibegg replay"
+  },
+  "dependencies": {
+    "@vibegg/core": "file:../../packages/core",
+    "@vibegg/input": "file:../../packages/input",
+    "@vibegg/platformer": "file:../../packages/platformer",
+    "@vibegg/ui": "file:../../packages/ui",
+    "phaser": "^3.88.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@vibegg/cli": "file:../../packages/cli",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.9"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@vibegg/core",
+  "version": "0.1.0",
+  "type": "module",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "peerDependencies": {
+    "phaser": "^3.88.2"
+  }
+}

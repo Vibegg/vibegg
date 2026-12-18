@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <link rel="icon" href="data:," />
+    <title>Lumen Hop</title>
+  </head>
+  <body>
+    <main id="stage">
+      <div id="game" aria-label="Lumen Hop game canvas"></div>
+
+      <section id="hud" aria-label="Game controls and status">
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <header class="hud-bar">
+          <div class="hud-group">
+            <span class="pill">Score <strong id="score">0</strong></span>
+            <span class="pill">Shards <strong id="shards">0/0</strong></span>
+            <span class="pill pill-accent" id="streak">x1</span>
+          </div>
+          <div class="hud-group">
+            <span class="pill pill-status" id="status" aria-live="polite">Loading</span>
+            <button id="restart-btn" class="hud-btn" type="button" title="Restart run (R)">
+              Restart
+            </button>
+          </div>
+        </header>
+
+        <div id="overlay" class="overlay" hidden>
+          <div class="card">
+            <p class="eyebrow" id="overlay-kicker">Phaser Arcade Platformer</p>
+            <h1 id="overlay-title">Lumen Hop</h1>
+            <p class="subtitle" id="overlay-subtitle">
+              Chain sun shards across dusk terraces and reach the Sun Beacon.
+            </p>
+            <p class="hint" id="overlay-hint">
+              Space or Tap to jump · Hold for a higher arc · R to restart
+            </p>
+            <div class="card-actions">
+              <button id="start-btn" class="primary-btn" type="button" hidden>Play</button>
+              <button id="retry-btn" class="primary-btn" type="button" hidden>Play Again</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

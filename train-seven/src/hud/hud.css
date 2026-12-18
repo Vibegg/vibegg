@@ -1,0 +1,549 @@
+/* Train Seven Courier — Retro Pixel Console HUD & Viewport Layout */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0b1022;
+  color: #fff4d9;
+  font-family: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #0b1022;
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+#game canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#hud {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ts-hud {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ts-hidden {
+  display: none !important;
+}
+
+.ts-icon {
+  display: block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Buttons & Interactive Controls
+   ========================================================================== */
+
+.ts-btn {
+  pointer-events: auto;
+  touch-action: manipulation;
+  appearance: none;
+  border: 3px solid #0b1022;
+  background: #1a2447;
+  color: #fff4d9;
+  font-family: inherit;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  padding: 0.55rem 0.9rem;
+  box-shadow: 0 4px 0 #0b1022;
+  transition: transform 60ms ease, box-shadow 60ms ease, background-color 120ms ease, opacity 120ms ease;
+}
+
+.ts-btn:hover {
+  background: #24315e;
+}
+
+.ts-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #0b1022;
+}
+
+.ts-btn:focus-visible {
+  outline: 3px solid #fff4d9;
+  outline-offset: 3px;
+}
+
+.ts-btn-arcade {
+  background: #ffd24c;
+  color: #0e152b;
+  border: 3px solid #0b1022;
+  box-shadow:
+    inset 0 3px 0 #fff1a8,
+    inset 0 -3px 0 #e59819,
+    0 5px 0 #0b1022,
+    0 8px 18px rgba(11, 16, 34, 0.45);
+  font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+  padding: clamp(0.65rem, 1.5vh, 0.9rem) clamp(1.35rem, 3.5vw, 2.1rem);
+  min-height: 46px;
+}
+
+.ts-btn-arcade:hover {
+  background: #ffe070;
+}
+
+.ts-btn-arcade:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 0 #fff1a8,
+    0 1px 0 #0b1022;
+}
+
+.ts-btn-arcade.is-locked {
+  background: #334066;
+  color: #9aa7cc;
+  box-shadow:
+    inset 0 2px 0 #455482,
+    0 3px 0 #0b1022;
+  cursor: default;
+}
+
+.ts-btn-arcade.is-locked:active {
+  transform: none;
+  box-shadow:
+    inset 0 2px 0 #455482,
+    0 3px 0 #0b1022;
+}
+
+.ts-btn-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 1.05rem;
+  background: rgba(14, 21, 43, 0.88);
+  color: #fff4d9;
+  border: 2px solid #f7b538;
+  box-shadow: 0 3px 0 #0b1022;
+}
+
+.ts-btn-icon:hover {
+  background: #1d294f;
+}
+
+.ts-btn-icon:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0b1022;
+}
+
+/* ==========================================================================
+   Menu / Title Screen (Transparent — No Backdrop Panel)
+   ========================================================================== */
+
+.ts-menu {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ts-menu-top-actions {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.ts-logo-wrap {
+  position: absolute;
+  top: max(6%, calc(env(safe-area-inset-top) + 12px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(88vw, 660px);
+  pointer-events: none;
+  filter: drop-shadow(0 6px 0 rgba(11, 16, 34, 0.42));
+}
+
+.ts-logo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ts-menu-cta-wrap {
+  position: absolute;
+  top: 81%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  pointer-events: none;
+}
+
+.ts-menu-hint {
+  margin: 0;
+  padding: 4px 10px;
+  font-size: clamp(0.68rem, 1.5vw, 0.82rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #fff4d9;
+  text-align: center;
+  line-height: 1.35;
+  text-shadow:
+    0 2px 0 #0b1022,
+    1px 0 0 #0b1022,
+    -1px 0 0 #0b1022,
+    0 -1px 0 #0b1022;
+  background: rgba(11, 16, 34, 0.55);
+  border: 1px solid rgba(255, 244, 217, 0.18);
+  pointer-events: none;
+}
+
+.ts-hint-sep {
+  color: #ffd24c;
+  margin: 0 0.4em;
+}
+
+/* ==========================================================================
+   In-Game Playing HUD
+   ========================================================================== */
+
+.ts-play-hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding:
+    max(10px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right))
+    0
+    max(12px, env(safe-area-inset-left));
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.ts-hud-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ts-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  background: rgba(14, 21, 43, 0.88);
+  border: 2px solid #2b3a67;
+  box-shadow: 0 3px 0 #0b1022;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff4d9;
+  white-space: nowrap;
+}
+
+.ts-timer {
+  font-variant-numeric: tabular-nums;
+  border-color: #f7b538;
+  min-width: 72px;
+  justify-content: center;
+}
+
+.ts-timer.is-urgent {
+  border-color: #ff6b6b;
+  color: #ff9f9f;
+}
+
+.ts-parcel-pill.is-waiting {
+  border-color: #6b7aa8;
+  color: #d6def5;
+}
+
+.ts-parcel-pill.is-backup {
+  border-color: #f7b538;
+  color: #ffd24c;
+}
+
+.ts-parcel-pill.is-carried {
+  border-color: #4ee49d;
+  color: #88f7be;
+}
+
+.ts-parcel-pill.is-missed {
+  border-color: #ff6b6b;
+  color: #ff9f9f;
+}
+
+.ts-steam-pip {
+  border-color: #7ee8fa;
+  color: #a8f4ff;
+  font-size: 0.72rem;
+  padding: 0 8px;
+}
+
+.ts-progress-wrap {
+  justify-self: center;
+  width: 100%;
+  max-width: 240px;
+  min-width: 70px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: rgba(14, 21, 43, 0.84);
+  border: 2px solid #2b3a67;
+  box-shadow: 0 3px 0 #0b1022;
+}
+
+.ts-progress-track {
+  position: relative;
+  flex: 1;
+  height: 10px;
+  background: #0b1022;
+  border: 1px solid #3c4e82;
+  overflow: hidden;
+}
+
+.ts-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #f5a623 0%, #ffd24c 100%);
+  transition: width 80ms linear;
+}
+
+.ts-progress-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #ffd24c;
+  font-variant-numeric: tabular-nums;
+  min-width: 3ch;
+  text-align: right;
+}
+
+.ts-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Modal Overlays (Paused / Won / Lost)
+   ========================================================================== */
+
+.ts-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  background: rgba(11, 16, 34, 0.74);
+  pointer-events: auto;
+}
+
+.ts-card {
+  width: min(92vw, 390px);
+  background: #141c38;
+  border: 3px solid #f7b538;
+  box-shadow:
+    inset 0 3px 0 #26335e,
+    0 8px 0 #0b1022,
+    0 18px 40px rgba(0, 0, 0, 0.55);
+  padding: 22px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.ts-card.is-won {
+  border-color: #4ee49d;
+}
+
+.ts-card.is-lost {
+  border-color: #ff6b6b;
+}
+
+.ts-card-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 3.8vw, 1.75rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff4d9;
+  text-shadow: 0 3px 0 #0b1022;
+}
+
+.ts-card.is-won .ts-card-title {
+  color: #88f7be;
+}
+
+.ts-card.is-lost .ts-card-title {
+  color: #ff9f9f;
+}
+
+.ts-card-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #d6def5;
+  line-height: 1.4;
+}
+
+.ts-card-stats {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 10px 8px;
+  background: #0d1327;
+  border: 2px solid #283661;
+}
+
+.ts-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ts-stat-k {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #8fa0cf;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ts-stat-v {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #fff4d9;
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   Responsive Adjustments (Portrait Phone & Short Landscape Phone)
+   ========================================================================== */
+
+@media (max-width: 560px) {
+  .ts-play-hud {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 6px;
+  }
+
+  .ts-progress-wrap {
+    grid-column: 1 / -1;
+    order: 3;
+    max-width: none;
+  }
+
+  .ts-pill {
+    height: 32px;
+    padding: 0 8px;
+    font-size: 0.74rem;
+  }
+
+  .ts-btn-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ts-menu-hint {
+    font-size: 0.66rem;
+    padding: 4px 8px;
+  }
+}
+
+@media (max-height: 500px) {
+  .ts-logo-wrap {
+    top: max(4%, calc(env(safe-area-inset-top) + 6px));
+    width: min(62vw, 440px);
+  }
+
+  .ts-menu-cta-wrap {
+    top: 80%;
+    gap: 5px;
+  }
+
+  .ts-btn-arcade {
+    min-height: 40px;
+    padding: 0.45rem 1.2rem;
+    font-size: 0.92rem;
+  }
+
+  .ts-menu-hint {
+    font-size: 0.65rem;
+    padding: 2px 8px;
+  }
+
+  .ts-card {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+}

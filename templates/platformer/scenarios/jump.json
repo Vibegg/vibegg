@@ -1,0 +1,11 @@
+{
+  "steps": [
+    { "visible": "#start-btn" },
+    { "press": "Enter" },
+    { "waitMs": 80 },
+    { "keyDown": "Space" },
+    { "waitMs": 160 },
+    { "keyUp": "Space" },
+    { "text": "#status", "includes": "Airborne" }
+  ]
+}

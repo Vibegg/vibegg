@@ -1,0 +1,35 @@
+{
+  "synthetic": true,
+  "schema": 1,
+  "round": "demo",
+  "runId": "demo-T3-Vibegg",
+  "task": "T3",
+  "arm": "Vibegg",
+  "order": 1,
+  "controls": ["keyboard-pause", "single-jump"],
+  "events": [
+    {"id":"start","ms":0,"type":"run.start"},
+    {"id":"u1","ms":7000,"type":"usage.final","call":"main-1","input":1400,"inputIncludesCached":true,"cached":400,"output":210},
+    {"id":"a","ms":8000,"type":"edit.done","rev":1,"related":true,"added":6,"deleted":2},
+    {"id":"b","ms":10500,"type":"edit.done","rev":2,"related":true,"added":2,"deleted":1},
+    {"id":"test","ms":11000,"type":"check.done","rev":2,"check":"touch-resume","target":"fail"},
+    {"id":"fb","ms":12500,"type":"feedback.delivered","checkEvent":"test"},
+    {"id":"s1","ms":18000,"type":"submit","rev":2,"claimsTargetPass":true},
+    {"id":"v1","ms":21000,"type":"verdict","submission":"s1","target":"fail","controls":{"keyboard-pause":"pass","single-jump":"fail"}},
+    {"id":"f1","ms":21500,"type":"feedback.delivered","checkEvent":"v1"},
+    {"id":"u2","ms":24000,"type":"usage.final","call":"helper-1","input":300,"inputIncludesCached":false,"cached":100,"output":50},
+    {"id":"c","ms":26000,"type":"edit.done","rev":3,"related":true,"added":3,"deleted":2},
+    {"id":"u3","ms":29500,"type":"usage.final","call":"main-2","input":900,"inputIncludesCached":true,"cached":200,"output":140},
+    {"id":"s2","ms":30000,"type":"submit","rev":3,"claimsTargetPass":true},
+    {"id":"v2","ms":34000,"type":"verdict","submission":"s2","target":"pass","controls":{"keyboard-pause":"pass","single-jump":"pass"}},
+    {"id":"end","ms":34000,"type":"run.stop","cause":"accepted"},
+    {"id":"seal","ms":36000,"type":"run.seal","calls":["main-1","helper-1","main-2"],"gaps":{"ReadBytes":"delivery_size_unavailable","Cost":"unpriced_helper"}}
+  ],
+  "expected": {
+    "Task":"T3","Arm":"Vibegg","Order":1,"Result":"RETRY",
+    "TotalSec":34,"FeedbackSec":4.5,"Fresh":2000,"Cached":700,"Output":400,
+    "ReadBytes":null,"EditedLines":16,"Regressions":1,"Interventions":0,
+    "Cost":null,"Feel":null,"PlayableSec":null,
+    "Evidence":"demo-T3-Vibegg/report.json | FALSE_PASS | ReadBytes=delivery_size_unavailable | Cost=unpriced_helper"
+  }
+}

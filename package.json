@@ -1,0 +1,11 @@
+{
+  "name": "vibegg",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "vibegg": "node packages/cli/bin.mjs",
+    "test": "node --test \"packages/cli/**/*.test.mjs\"",
+    "site": "node scripts/site.mjs"
+  },
+  "license": "MIT"
+}

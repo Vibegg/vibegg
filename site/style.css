@@ -1,0 +1,123 @@
+@font-face {
+  font-family: Space;
+  src: url(fonts/space-grotesk.woff2) format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Jersey;
+  src: url(fonts/jersey-10.woff2) format('woff2');
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --night: #0c0b1c;
+  --paper: #fff8e9;
+  --mint: #72f6c4;
+  --gray: #c1bed7;
+  --line: #37334e;
+  --gold: #ffce68;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--night); color: var(--paper); font: 1.05rem/1.6 Space, sans-serif }
+.wrap { width: min(87%, 1176px); margin: auto }
+a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .55em; min-height: 44px }
+a:hover, button:hover { color: var(--mint) }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px }
+.icons, .status { position: absolute; width: 1px; height: 1px; overflow: hidden }
+svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.4 }
+header, footer, nav, .actions, .links, .sample div { display: flex; align-items: center }
+header, footer, .links, .sample div { justify-content: space-between }
+header { min-height: 90px; border-bottom: 1px solid var(--line) }
+.brand, h1, h2 { font: 400 2.65rem/.95 Jersey, monospace }
+.brand { gap: .2em }
+.brand img, .world { image-rendering: pixelated; object-fit: contain }
+nav { gap: clamp(24px, 3.4vw, 56px); font-weight: 500; color: #dddbee; font-size: 1rem }
+.button, .cover span {
+  justify-content: center;
+  font-weight: 700;
+  padding: 0 1.35em;
+  min-height: 54px;
+  border: 1px solid #625d7c;
+  border-radius: 8px;
+  background: #17152a;
+  transition: background .16s, color .16s, border-color .16s;
+}
+.github { min-height: 44px; padding: 0 1.1em; font-size: .96rem }
+.button:hover { border-color: var(--mint) }
+.primary, .cover:hover span { color: var(--night); background: var(--mint); border-color: var(--mint) }
+.primary { box-shadow: 0 4px #208870 }
+.primary:hover { color: var(--night); background: #aeffdf }
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 47% 53%;
+  padding: clamp(52px, 5.3vw, 78px) 0 clamp(58px, 6vw, 88px);
+}
+.world { width: 112%; height: auto; margin-left: -3%; position: relative; z-index: -1 }
+.label, .sample div, pre { font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace }
+.label { color: var(--mint); font-weight: 600; font-size: .83rem; text-transform: uppercase; letter-spacing: .11em; display: flex; align-items: center; gap: 12px }
+.label span { background: currentColor; width: 8px; height: 8px; box-shadow: 0 0 0 4px #193535 }
+h1 { margin: .2em 0; font-size: clamp(4.5rem, 8.55vw, 7.65rem); line-height: .8; letter-spacing: -.012em }
+em { color: var(--mint); font-style: normal }
+p { margin: 0; color: var(--gray) }
+.intro { font-size: clamp(1.05rem, 1.4vw, 1.21rem); max-width: 26em }
+.actions { margin-top: 32px; gap: 16px }
+.games, .guide, footer { border-top: 1px solid var(--line) }
+.games { padding: 50px 0 64px }
+h2 { font-size: clamp(2.6rem, 4vw, 3.7rem); margin: 0 }
+.games h2 { display: flex; align-items: center; gap: .34em; margin-bottom: 30px }
+.games h2 svg { width: .82em; color: var(--gold) }
+.gallery, .guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px }
+.cover { display: block; position: relative; border: 1px solid #615a81; border-radius: 12px; overflow: hidden }
+.cover img { display: block; width: 100%; height: auto }
+.cover span { display: flex; align-items: center; gap: .4em; position: absolute; bottom: 6%; right: 4%; min-height: 44px; background: var(--paper); border: none; color: var(--night); padding: 0 1em }
+h3 { margin: 18px 0 4px; font-size: 1.55rem; letter-spacing: -.035em }
+.links, .guide a { margin-top: .5em; color: var(--mint); font-weight: 600; font-size: 1rem }
+.links a:hover, .guide a:hover, footer a:hover { text-decoration: underline }
+.links a:last-child { color: var(--gray) }
+.guide { padding: 76px 0; row-gap: 72px; align-items: center }
+.guide h2 { margin: 14px 0; font-size: clamp(2.6rem, 3.7vw, 3.4rem) }
+.guide p { max-width: 27em }
+.sample { background: #151328; border: 1px solid var(--line); border-radius: 10px; overflow: hidden }
+.sample div { min-height: 50px; background: #1f1b35; padding: 0 0 0 20px; font-size: .83rem; color: var(--gray) }
+button { border: 0; background: transparent; padding: 0 20px; min-height: 44px; font: 600 .95rem Space, sans-serif; color: var(--paper); cursor: pointer }
+button:focus-visible { outline-offset: -5px }
+pre { margin: 0; padding: 22px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .96rem; line-height: 1.75 }
+b { color: var(--mint) }
+i { color: var(--gold); font-style: normal }
+footer { padding: 30px 0; gap: 24px; color: var(--gray); font-size: .96rem }
+footer .brand { margin-right: auto; font-size: 2rem; color: var(--paper) }
+@media (max-width: 960px) {
+  .wrap { width: 90% }
+  .actions { gap: 12px; font-size: .96rem }
+  .button { padding: 0 1em }
+  .guide { grid-template-columns: minmax(0, 1fr); gap: 24px }
+  .guide p { max-width: 42em }
+  .sample + div { margin-top: 24px }
+}
+@media (max-width: 760px) {
+  .wrap { width: min(89%, 560px) }
+  header { min-height: 72px }
+  nav { display: none }
+  .brand { font-size: 2.2rem }
+  .hero { display: flex; flex-direction: column; padding: 44px 0 16px; text-align: center }
+  h1 { font-size: clamp(3.9rem, 16.9vw, 6.25rem); margin: 20px 0 }
+  .hero .label, .actions { justify-content: center }
+  .intro { font-size: 1rem; text-wrap: pretty; margin: auto }
+  .actions { margin-top: 24px; flex-wrap: wrap }
+  .actions .button { min-height: 48px; padding: 0 .85em }
+  .world { width: 111%; margin: 14px 0 0 }
+  .games, .guide { padding: 38px 0 }
+  .games h2 { margin-bottom: 20px; font-size: clamp(2rem, 9.5vw, 3rem) }
+  .gallery { grid-template-columns: 1fr }
+  .cover span { font-size: .9rem; min-height: 38px }
+  pre { font-size: .83rem; padding: 16px }
+  footer { gap: 14px; flex-wrap: wrap; font-size: .88rem }
+  footer img { display: none }
+}
+@media (max-width: 380px) {
+  .actions { font-size: .875rem; gap: 9px }
+  .actions .button { padding: 0 .6em }
+}
