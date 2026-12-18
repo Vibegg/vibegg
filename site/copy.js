@@ -2,7 +2,7 @@ for (const button of document.querySelectorAll('.sample button')) {
   const block = button.closest('.sample')
   const code = block.querySelector('code')
   button.hidden = false
-  button.setAttribute('aria-label', 'Copy ' + block.previousElementSibling.querySelector('h2').textContent)
+  button.setAttribute('aria-label', 'Copy ' + block.closest('details').querySelector('summary').textContent)
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(code.textContent)

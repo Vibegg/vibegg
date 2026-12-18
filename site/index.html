@@ -3,112 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c0b1c">
-  <title>Vibegg — Build Phaser games with coding agents</title>
-  <meta name="description" content="Make a TypeScript platformer with your coding agent. Play two Phaser games, change the jump rules and replay browser tests with Vibegg.">
+  <meta name="theme-color" content="#19204b">
+  <title>Vibegg — Make Phaser games with your coding agent</title>
+  <meta name="description" content="A TypeScript framework for building Phaser games with coding agents. Tune a jump, start a project and replay scripted inputs in a browser.">
   <link rel="icon" href="egg.png">
   <link rel="stylesheet" href="style.css">
+  <script src="jump.js" defer></script>
   <script src="copy.js" defer></script>
 </head>
 <body id="top">
-  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8"/></symbol>
-    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 2v20l16-10z"/></symbol>
-    <symbol id="pad" viewBox="0 0 32 22"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M4 0h24v3h2v4h2v13h-2v2h-6v-2h-2v-3H10v3H8v2H2v-2H0V7h2V3h2ZM8 5v3H5v3h3v3h3v-3h3V8h-3V5Zm15 0v3h3V5Zm-4 5v3h3v-3Z"/></symbol>
-  </svg>
   <header class="wrap">
-    <a class="brand" href="#top"><img src="egg.png" width="46" height="44" alt="">Vibegg</a>
+    <a class="brand" href="#top"><img src="egg.png" width="67" height="63" alt="">Vibegg</a>
     <nav aria-label="Main">
+      <a href="#start"><span class="wide">Quickstart</span><span class="short">Start</span></a>
       <a href="#games">Games</a>
-      <a href="#start">Quickstart</a>
       <a href="https://github.com/Vibegg/vibegg#replay-a-browser-scenario">Docs</a>
+      <a href="https://github.com/Vibegg/vibegg">GitHub</a>
     </nav>
-    <a class="button github" href="https://github.com/Vibegg/vibegg">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
   </header>
   <main>
-    <section class="hero wrap" aria-labelledby="headline">
-      <div>
-        <p class="label"><span></span> Vibegg v0.1.0</p>
-        <h1 id="headline">Build games<br>with <em>agents.</em></h1>
-        <p class="intro">A lightweight TypeScript framework for Phaser. Give your coding agent a playable starter, tweak a rule, then replay the same inputs in a browser.</p>
-        <div class="actions">
-          <a class="button primary" href="#start">Get started <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="button" href="#games"><svg aria-hidden="true"><use href="#play"/></svg> Play demos</a>
+    <section class="lab" aria-labelledby="experiment">
+      <div class="stage">
+        <h1 id="experiment">Can you save this jump?</h1>
+        <p>Build Phaser games with your coding agent. Change one rule in TypeScript and try the same jump again.</p>
+        <div class="landscape" aria-hidden="true">
+          <img src="hills.png" alt="" width="560" height="256">
+          <img class="player" src="egg.png" alt="" width="67" height="63">
         </div>
       </div>
-      <img class="world" src="world.png" width="262" height="188" alt="Vibegg’s headphone-wearing egg leaps between floating islands toward three golden shards.">
-    </section>
-    <section class="games wrap" id="games" aria-labelledby="games-title">
-      <h2 id="games-title"><svg aria-hidden="true"><use href="#pad"/></svg>Made with Vibegg</h2>
-      <div class="gallery">
-        <article>
-          <a class="cover" href="lumen-hop.html" aria-label="Play Lumen Hop">
-            <img src="lumen.webp" width="960" height="540" alt="A glowing runner jumps over a gap in the moonlit terraces.">
-            <span><svg aria-hidden="true"><use href="#play"/></svg> Play</span>
-          </a>
-          <h3>Lumen Hop</h3>
-          <p>Collect sun shards on the way to the beacon. Hold your jump to clear the spikes.</p>
-          <div class="links"><a href="https://github.com/Vibegg/vibegg/tree/main/templates/platformer">Starter source <svg aria-hidden="true"><use href="#out"/></svg></a>
-            <a href="lumen-hop.html" download="Lumen-Hop.html">Save offline</a></div>
-        </article>
-        <article>
-          <a class="cover" href="train-seven.html" aria-label="Play Train Seven Courier">
-            <img src="courier.webp" width="960" height="540" alt="The courier jumps across city rooftops beside a passing train at sunset.">
-            <span><svg aria-hidden="true"><use href="#play"/></svg> Play</span>
-          </a>
-          <h3>Train Seven Courier</h3>
-          <p>You have 25 seconds to grab the parcel and catch the train. Jump when the steam rises.</p>
-          <div class="links"><a href="https://github.com/Vibegg/vibegg/tree/main/train-seven">Game source <svg aria-hidden="true"><use href="#out"/></svg></a>
-            <a href="train-seven.html" download="Train-Seven-Courier.html">Save offline</a></div>
-        </article>
+      <div class="wrap">
+        <div class="controls">
+          <div>
+            <h2>Set the jump window</h2>
+            <p>You pressed Space 130 ms after leaving the ledge.</p>
+          </div>
+          <div class="switch" role="group" aria-label="Jump grace period and replay">
+            <button data-time="100" aria-pressed="true" aria-label="100 milliseconds">100 ms</button>
+            <button data-time="150" aria-pressed="false" aria-label="150 milliseconds">150 ms</button>
+            <button id="replay"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2h2v2h1V3h2V2h5v1h2v2h1v7h-1v2h-2v1H6v-2h6v-1h1V6h-1V5h-1V4H7v1H6v1h2v2H2z"/></svg>Replay</button>
+          </div>
+        </div>
+        <div class="feedback">
+          <p class="result" role="status">Try both settings with the same input.</p>
+          <a href="https://github.com/Vibegg/vibegg/blob/main/packages/platformer/src/index.ts">See stepJump() ↗</a>
+        </div>
       </div>
     </section>
-    <section class="guide wrap" id="start" aria-label="Quickstart">
+
+    <section class="guide wrap" id="start" aria-labelledby="guide-title">
+      <h2 id="guide-title">Quickstart</h2>
       <div>
-        <p class="label">01 / Quickstart</p>
-        <h2>Start with a game.</h2>
-        <p>Use Git, Node.js 24 and npm. The CLI copies Lumen Hop and the framework into a new folder. Open the Vite URL and press Enter to play.</p>
-      </div>
-      <div class="sample">
-        <div>Terminal <button type="button" hidden>Copy</button></div>
-        <pre><code>git clone https://github.com/Vibegg/vibegg.git
+        <details open name="steps">
+          <summary>Make a game</summary>
+          <div class="step">
+            <div>
+              <h3>Start with Git, Node.js 24 and npm.</h3>
+              <p>Run these commands in a new folder. Open the Vite URL and press Enter to play. Hold Space to jump.</p>
+            </div>
+            <div class="sample">
+              <div>Terminal <button type="button" hidden>Copy</button></div>
+              <pre><code>git clone https://github.com/Vibegg/vibegg.git
 cd vibegg
 node packages/cli/bin.mjs create ../my-game
 cd ../my-game
 npm install
 npm run dev</code></pre>
-      </div>
-      <div>
-        <p class="label">02 / Tune</p>
-        <h2>Change the jump.</h2>
-        <p>Ask your agent to let the player jump up to 150 ms after leaving a ledge. Replace the existing <code>JUMP_CONFIG</code> in your game with this version.</p>
-      </div>
-      <div class="sample">
-        <div>src/config.ts <button type="button" hidden>Copy</button></div>
-        <pre><code><b>export const</b> JUMP_CONFIG: JumpConfig = {
+            </div>
+          </div>
+        </details>
+        <details name="steps">
+          <summary>Tune the jump</summary>
+          <div class="step">
+            <div>
+              <h3>Give the player 50 ms more.</h3>
+              <p>Ask your agent to replace <code>JUMP_CONFIG</code> in the new game. Try jumping just after you run off a ledge.</p>
+            </div>
+            <div class="sample">
+              <div>src/config.ts <button type="button" hidden>Copy</button></div>
+              <pre><code>export const JUMP_CONFIG: JumpConfig = {
   ...DEFAULT_JUMP_CONFIG,
-  coyoteMs: <i>150</i>,
+  coyoteMs: <b>150</b>,
 }</code></pre>
-      </div>
-      <div>
-        <p class="label">03 / Replay</p>
-        <h2>Check the result.</h2>
-        <p>In a second terminal inside <code>my-game</code>, build and run the jump scenario. It checks for “Airborne”. Rebuild after edits and replay the trace. Try the ledge timing in play or add a specific test for it.</p>
-        <a href="https://github.com/Vibegg/vibegg/blob/main/templates/platformer/scenarios/jump.json">Read the scenario <svg aria-hidden="true"><use href="#out"/></svg></a>
-      </div>
-      <div class="sample">
-        <div>Terminal · Chrome or Chromium <button type="button" hidden>Copy</button></div>
-        <pre><code>npx --no-install vibegg check
+            </div>
+          </div>
+        </details>
+        <details name="steps">
+          <summary>Replay a playtest</summary>
+          <div class="step">
+            <div>
+              <h3>Run a browser scenario.</h3>
+              <p>In a second terminal in <code>my-game</code>, use Chrome or Chromium to check for “Airborne”. Rebuild before replaying after edits. Test ledge timing separately.</p>
+              <a href="https://github.com/Vibegg/vibegg/blob/main/templates/platformer/scenarios/jump.json">Read the scenario ↗</a>
+            </div>
+            <div class="sample">
+              <div>Terminal <button type="button" hidden>Copy</button></div>
+              <pre><code>npx --no-install vibegg check
 npm run scenario -- jump
 npm run replay -- .vibegg/jump.json</code></pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="games wrap" id="games" aria-labelledby="games-title">
+      <h2 id="games-title">Early prototypes</h2>
+      <div>
+        <article>
+          <a class="play" href="lumen-hop.html" aria-label="Play Lumen Hop"><img src="lumen.webp" width="960" height="540" alt="" loading="lazy">Lumen Hop</a>
+          <a href="https://github.com/Vibegg/vibegg/tree/main/templates/platformer" aria-label="Lumen Hop source">Source ↗</a>
+          <a href="lumen-hop.html" download="Lumen-Hop.html" aria-label="Save Lumen Hop offline">Save offline</a>
+        </article>
+        <article>
+          <a class="play" href="train-seven.html" aria-label="Play Train Seven Courier"><img src="courier.webp" width="960" height="540" alt="" loading="lazy">Train Seven Courier</a>
+          <a href="https://github.com/Vibegg/vibegg/tree/main/train-seven" aria-label="Train Seven Courier source">Source ↗</a>
+          <a href="train-seven.html" download="Train-Seven-Courier.html" aria-label="Save Train Seven Courier offline">Save offline</a>
+        </article>
       </div>
     </section>
   </main>
   <footer class="wrap">
-    <a class="brand" href="#top"><img src="egg.png" width="38" height="36" alt="">Vibegg</a>
+    <a class="brand" href="#top"><img src="egg.png" width="67" height="63" alt="">Vibegg</a>
     <a href="https://github.com/Vibegg/vibegg/blob/main/LICENSE">MIT License</a>
-    <a href="https://github.com/Vibegg/vibegg">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+    <a href="https://github.com/Vibegg/vibegg">GitHub ↗</a>
   </footer>
   <div class="status" role="status"></div>
 </body>
